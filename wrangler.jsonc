@@ -1,0 +1,9 @@
+{
+  "name": "atrasouvoo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "atrasouvoo.com.br", "custom_domain": true },
+    { "pattern": "www.atrasouvoo.com.br", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "dominio": "https://atrasouvoo.com.br",
+  "nomeSite": "Atrasou Voo",
+  "atualizadoEm": "2026-12-23",
+  "advogado": {
+    "nome": "Lucas Peçanha Martins",
+    "oab": "OAB/DF 67.142 e OAB/SP 523.309",
+    "cidade": "Brasília/DF",
+    "bio": "Sócio do Peçanha Martins Advocacia & Assessoria Jurídica, em Brasília. O escritório atua, entre outras áreas, em Direito do Consumidor e em Direito Civil, incluindo responsabilidade civil e indenizações.",
+    "escritorio": "Peçanha Martins Advocacia & Assessoria Jurídica",
+    "site": "https://pecanhamartins.adv.br",
+    "foto": "assets/lucas-pecanha-martins.jpg",
+    "whatsapp": "5561999277111"
+  }
+}

@@ -6,9 +6,10 @@ Guia informativo sobre direitos do passageiro aéreo. Site estático, sem depend
 
 1. Preencha `site.config.json`: nome, OAB (`OAB/SP 000.000`), cidade, bio, foto (salve em `public/assets/`, vertical, proporção 3:4) e WhatsApp (`55` + DDD + número).
 2. O texto do guia fica em `src/guia.html` e as perguntas em `src/faq.json`.
-3. Rode `node build.mjs`.
+3. A política de privacidade fica em `src/privacidade.html`. Ao alterá-la, atualize `privacidadeAtualizadaEm`. Revise o texto antes de instalar análise, anúncios ou formulários.
+4. Rode `node build.mjs`.
 
-O build gera `index.html`, `robots.txt`, `sitemap.xml` e `llms.txt` em `public/`. Não edite esses arquivos à mão.
+O build gera `index.html`, `privacidade.html`, `robots.txt`, `sitemap.xml` e `llms.txt` em `public/`. Não edite esses arquivos à mão.
 Ao revisar o conteúdo jurídico, atualize `atualizadoEm`.
 
 ## Publicar

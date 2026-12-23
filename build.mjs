@@ -11,7 +11,8 @@ const cfg = JSON.parse(ler("site.config.json"));
 const adv = cfg.advogado;
 const url = cfg.dominio;
 const faq = JSON.parse(ler("src/faq.json"));
-const dataBr = new Date(cfg.atualizadoEm + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const porExtenso = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dataBr = porExtenso(cfg.atualizadoEm);
 
 const fone = adv.whatsapp.replace(/\D/g, "");
 if (fone && !/^55\d{10,11}$/.test(fone)) throw new Error("whatsapp deve ter 55 + DDD + número, por exemplo 5511912345678");
@@ -62,6 +63,7 @@ const jsonld = {
 
 const troca = {
   URL: url, SITE: cfg.nomeSite, DATA_ISO: cfg.atualizadoEm, DATA_BR: dataBr, GUIA: guia,
+  PRIVACIDADE_ISO: cfg.privacidadeAtualizadaEm, PRIVACIDADE_BR: porExtenso(cfg.privacidadeAtualizadaEm), ESCRITORIO_NOME: esc(adv.escritorio),
   JSONLD: JSON.stringify(jsonld).replace(/</g, "\\u003c"),
   SUMARIO: secoes.map((s) => `<li><a href="#${s.id}">${s.toc}</a></li>`).join(""),
   FAQ: faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("\n    "),
@@ -75,14 +77,17 @@ const troca = {
     : `<p class="pendente">[Número de WhatsApp a configurar]</p>`,
   RODAPE: esc([adv.nome || "[Nome do advogado]", adv.oab || "[OAB/UF número]"].join(", ")),
 };
-const html = ler("src/pagina.html")
+const montar = (arquivo) => ler(arquivo)
   .replace(/\{\{WA\|([^}]+)\}\}/g, (_, m) => wa(m))
   .replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in troca)) throw new Error(`marcador desconhecido: ${m}`); return troca[k]; });
+const html = montar("src/pagina.html");
 gravar("public/index.html", html);
+gravar("public/privacidade.html", montar("src/privacidade.html"));
 
 gravar("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${url}/</loc><lastmod>${cfg.atualizadoEm}</lastmod></url>
+  <url><loc>${url}/privacidade</loc><lastmod>${cfg.privacidadeAtualizadaEm}</lastmod></url>
 </urlset>
 `);
 

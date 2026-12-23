@@ -160,6 +160,14 @@ dt { font-weight: 700; } dd { margin: 0; }
 footer { padding: 3rem 0; color: #d9ccb4; font-size: .97rem; background: linear-gradient(180deg, #1c1e23, #120f0c); }
 footer p + p { margin-top: .9rem; max-width: 62em; }
 footer .marca { display: inline-block; }
+footer p a { color: #f0d59a; }
+
+.documento { padding: clamp(3rem, 6vw, 5rem) 1.25rem; background: linear-gradient(180deg, #fffcf4, #f6ecd7 30%, #fdf8ec 60%, #efe1c4); }
+.documento article { max-width: 780px; margin-inline: auto; }
+.documento h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.2rem); }
+.documento h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+.documento .data { margin: .8rem 0 1.8rem; color: var(--tinta-suave); }
+.documento article > section { margin: 3rem 0 0; }
 
 .flutuante { position: fixed; right: calc(1.25rem + env(safe-area-inset-right)); bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 9; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; color: #fff; background: #25d366; box-shadow: 0 8px 22px rgba(20,12,4,.35); transition: transform .2s ease; }
 .flutuante:hover { transform: scale(1.07); }

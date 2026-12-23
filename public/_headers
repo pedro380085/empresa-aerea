@@ -1,0 +1,3 @@
+# Endereços de prévia não devem aparecer nos buscadores.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

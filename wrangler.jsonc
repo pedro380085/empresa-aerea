@@ -1,5 +1,6 @@
 {
   "name": "atrasouvoo",
+  "account_id": "a908570c59fcd4e198188821083679bf",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
   "routes": [

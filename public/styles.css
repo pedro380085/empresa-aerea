@@ -31,6 +31,7 @@ a { color: var(--bronze); text-underline-offset: .2em; }
 .topo nav { display: flex; gap: 1.6rem; margin-left: auto; }
 .topo nav a { color: var(--claro); text-decoration: none; font-size: .97rem; }
 .topo nav a:hover { color: #f3dca4; }
+.topo nav .movel { display: none; }
 
 .botao { display: inline-block; padding: .85rem 1.6rem; border-radius: 4px; font-weight: 700; line-height: 1.3; text-decoration: none; text-align: center; color: #2a1c0b; background: var(--ouro); background-size: 180% 100%; box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(80,50,10,.45), 0 8px 20px rgba(20,12,4,.28); transition: background-position .5s ease; }
 .botao:hover { background-position: 90% 0; }
@@ -173,8 +174,12 @@ footer p a { color: #f0d59a; }
 .flutuante:hover { transform: scale(1.07); }
 
 @media (max-width: 980px) {
-  .topo nav { display: none; }
-  .topo { justify-content: space-between; }
+  .topo { gap: 1rem; }
+  .topo nav { flex: 1; min-width: 0; gap: 0; margin: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .topo nav::-webkit-scrollbar { display: none; }
+  .topo nav a, .topo nav .movel { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 .75rem; white-space: nowrap; }
+  .topo nav a:focus-visible { outline-offset: -3px; }
+  .topo nav a[aria-current] { color: #f3dca4; font-weight: 600; box-shadow: inset 0 -3px 0 #d3a858; }
   .hero, .advogado .largura, .guia { grid-template-columns: minmax(0, 1fr); }
   .janela { width: 230px; padding: 18px; }
   .retrato { width: 270px; padding: 20px; }
@@ -182,6 +187,9 @@ footer p a { color: #f0d59a; }
   .sumario { position: static; max-height: none; padding: 1rem 1.2rem .4rem; border: 1px solid #c6a467; border-radius: 4px; }
 }
 @media (max-width: 640px) {
+  html { scroll-padding-top: 7.75rem; }
+  .topo { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: .6rem 0; }
+  .topo nav { order: 1; flex: 0 0 calc(100% + 2.5rem); margin: .55rem -1.25rem 0; padding: 0 .5rem; border-top: 1px solid rgba(233,203,136,.25); }
   .passos, .marcos, .colunas, .situacoes ul, dl div { grid-template-columns: 1fr; }
   .situacoes .g { grid-column: auto; }
   .situacoes a, .situacoes .g a { min-height: 6.5rem; }
